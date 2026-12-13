@@ -50,7 +50,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -2032,7 +2032,8 @@ static inline void set_tsk_need_resched(
+@@ -2035,7 +2035,8 @@ static inline void set_tsk_need_resched(
  
  static inline void clear_tsk_need_resched(struct task_struct *tsk)
  {
