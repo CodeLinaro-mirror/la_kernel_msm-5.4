@@ -142,7 +142,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -955,10 +955,9 @@ static inline void hrtick_rq_init(struct
+@@ -959,10 +959,9 @@ static inline void hrtick_rq_init(struct
   * this avoids any races wrt polling state changes and thereby avoids
   * spurious IPIs.
   */
@@ -155,7 +155,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  }
  
  /*
-@@ -983,9 +982,9 @@ static bool set_nr_if_polling(struct tas
+@@ -987,9 +986,9 @@ static bool set_nr_if_polling(struct tas
  }
  
  #else
@@ -167,7 +167,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  	return true;
  }
  
-@@ -1091,28 +1090,37 @@ void wake_up_q(struct wake_q_head *head)
+@@ -1095,28 +1094,37 @@ void wake_up_q(struct wake_q_head *head)
   * might also involve a cross-CPU call to trigger the scheduler on
   * the target CPU.
   */
@@ -212,7 +212,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  }
  
  void resched_cpu(int cpu)
-@@ -1207,7 +1215,7 @@ static void wake_up_idle_cpu(int cpu)
+@@ -1211,7 +1219,7 @@ static void wake_up_idle_cpu(int cpu)
  	 * and testing of the above solutions didn't appear to report
  	 * much benefits.
  	 */

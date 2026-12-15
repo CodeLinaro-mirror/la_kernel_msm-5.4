@@ -73,7 +73,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  config PREEMPT_RT
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -1128,13 +1128,22 @@ void resched_curr(struct rq *rq)
+@@ -1132,13 +1132,22 @@ void resched_curr(struct rq *rq)
  
  #ifdef CONFIG_PREEMPT_DYNAMIC
  static DEFINE_STATIC_KEY_FALSE(sk_dynamic_preempt_lazy);
@@ -96,7 +96,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  	return IS_ENABLED(PREEMPT_LAZY);
  }
  #endif
-@@ -5676,7 +5685,7 @@ void sched_tick(void)
+@@ -5680,7 +5689,7 @@ void sched_tick(void)
  	hw_pressure = arch_scale_hw_pressure(cpu_of(rq));
  	update_hw_load_avg(rq_clock_task(rq), rq, hw_pressure);
  
@@ -105,7 +105,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  		resched_curr(rq);
  
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -7464,6 +7473,7 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
+@@ -7477,6 +7486,7 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
   *   preempt_schedule_notrace   <- NOP
   *   irqentry_exit_cond_resched <- NOP
   *   dynamic_preempt_lazy       <- false
@@ -113,7 +113,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
   *
   * VOLUNTARY:
   *   cond_resched               <- __cond_resched
-@@ -7472,6 +7482,7 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
+@@ -7485,6 +7495,7 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
   *   preempt_schedule_notrace   <- NOP
   *   irqentry_exit_cond_resched <- NOP
   *   dynamic_preempt_lazy       <- false
@@ -121,7 +121,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
   *
   * FULL:
   *   cond_resched               <- RET0
-@@ -7480,6 +7491,7 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
+@@ -7493,6 +7504,7 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
   *   preempt_schedule_notrace   <- preempt_schedule_notrace
   *   irqentry_exit_cond_resched <- irqentry_exit_cond_resched
   *   dynamic_preempt_lazy       <- false
@@ -129,7 +129,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
   *
   * LAZY:
   *   cond_resched               <- RET0
-@@ -7488,6 +7500,16 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
+@@ -7501,6 +7513,16 @@ EXPORT_SYMBOL(__cond_resched_rwlock_writ
   *   preempt_schedule_notrace   <- preempt_schedule_notrace
   *   irqentry_exit_cond_resched <- irqentry_exit_cond_resched
   *   dynamic_preempt_lazy       <- true
@@ -146,7 +146,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
   */
  
  enum {
-@@ -7496,6 +7518,7 @@ enum {
+@@ -7509,6 +7531,7 @@ enum {
  	preempt_dynamic_voluntary,
  	preempt_dynamic_full,
  	preempt_dynamic_lazy,
@@ -154,7 +154,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  };
  
  int preempt_dynamic_mode = preempt_dynamic_undefined;
-@@ -7516,6 +7539,9 @@ int sched_dynamic_mode(const char *str)
+@@ -7529,6 +7552,9 @@ int sched_dynamic_mode(const char *str)
  #ifdef CONFIG_ARCH_HAS_PREEMPT_LAZY
  	if (!strcmp(str, "lazy"))
  		return preempt_dynamic_lazy;
@@ -164,7 +164,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  #endif
  
  	return -EINVAL;
-@@ -7550,6 +7576,7 @@ static void __sched_dynamic_update(int m
+@@ -7563,6 +7589,7 @@ static void __sched_dynamic_update(int m
  	preempt_dynamic_enable(preempt_schedule_notrace);
  	preempt_dynamic_enable(irqentry_exit_cond_resched);
  	preempt_dynamic_key_disable(preempt_lazy);
@@ -172,7 +172,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  
  	switch (mode) {
  	case preempt_dynamic_none:
-@@ -7560,6 +7587,7 @@ static void __sched_dynamic_update(int m
+@@ -7573,6 +7600,7 @@ static void __sched_dynamic_update(int m
  		preempt_dynamic_disable(preempt_schedule_notrace);
  		preempt_dynamic_disable(irqentry_exit_cond_resched);
  		preempt_dynamic_key_disable(preempt_lazy);
@@ -180,7 +180,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  		if (mode != preempt_dynamic_mode)
  			pr_info("Dynamic Preempt: none\n");
  		break;
-@@ -7572,6 +7600,7 @@ static void __sched_dynamic_update(int m
+@@ -7585,6 +7613,7 @@ static void __sched_dynamic_update(int m
  		preempt_dynamic_disable(preempt_schedule_notrace);
  		preempt_dynamic_disable(irqentry_exit_cond_resched);
  		preempt_dynamic_key_disable(preempt_lazy);
@@ -188,7 +188,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  		if (mode != preempt_dynamic_mode)
  			pr_info("Dynamic Preempt: voluntary\n");
  		break;
-@@ -7584,6 +7613,7 @@ static void __sched_dynamic_update(int m
+@@ -7597,6 +7626,7 @@ static void __sched_dynamic_update(int m
  		preempt_dynamic_enable(preempt_schedule_notrace);
  		preempt_dynamic_enable(irqentry_exit_cond_resched);
  		preempt_dynamic_key_disable(preempt_lazy);
@@ -196,7 +196,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  		if (mode != preempt_dynamic_mode)
  			pr_info("Dynamic Preempt: full\n");
  		break;
-@@ -7596,9 +7626,23 @@ static void __sched_dynamic_update(int m
+@@ -7609,9 +7639,23 @@ static void __sched_dynamic_update(int m
  		preempt_dynamic_enable(preempt_schedule_notrace);
  		preempt_dynamic_enable(irqentry_exit_cond_resched);
  		preempt_dynamic_key_enable(preempt_lazy);
@@ -220,7 +220,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  	}
  
  	preempt_dynamic_mode = mode;
-@@ -7663,6 +7707,8 @@ static void __init preempt_dynamic_init(
+@@ -7676,6 +7720,8 @@ static void __init preempt_dynamic_init(
  			sched_dynamic_update(preempt_dynamic_voluntary);
  		} else if (IS_ENABLED(CONFIG_PREEMPT_LAZY)) {
  			sched_dynamic_update(preempt_dynamic_lazy);
@@ -229,7 +229,7 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
  		} else {
  			/* Default static call setting, nothing to do */
  			WARN_ON_ONCE(!IS_ENABLED(CONFIG_PREEMPT));
-@@ -7684,6 +7730,7 @@ PREEMPT_MODEL_ACCESSOR(none);
+@@ -7697,6 +7743,7 @@ PREEMPT_MODEL_ACCESSOR(none);
  PREEMPT_MODEL_ACCESSOR(voluntary);
  PREEMPT_MODEL_ACCESSOR(full);
  PREEMPT_MODEL_ACCESSOR(lazy);
